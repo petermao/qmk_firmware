@@ -84,3 +84,6 @@
 #define P2P4G_CELAR_MASK 0
 
 #define MATRIX_IO_DELAY 10
+
+/* My custom configs */
+#define HOLD_ON_OTHER_KEY_PRESS
