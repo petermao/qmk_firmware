@@ -82,3 +82,13 @@ bool lpm_is_kb_idle(void) {
     return power_on_indicator_timer == 0 && !factory_reset_indicating();
 }
 #endif
+
+layer_state_t layer_state_set_user(layer_state_t state) {
+  if (IS_LAYER_ON_STATE(state, 0) || IS_LAYER_ON_STATE(state, 2)) {
+      rgb_matrix_disable_noeeprom();
+    }
+  if (IS_LAYER_ON_STATE(state, 1) || IS_LAYER_ON_STATE(state, 3)) {
+      rgb_matrix_enable_noeeprom();
+    }
+  return state;
+}
