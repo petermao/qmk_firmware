@@ -1,0 +1,89 @@
+#+STARTUP: overview hidestars entitiespretty
+
+* COMMENT .bash_history qmk entries:
+48 matches in 40 lines for "qmk" in buffer: .bash_history
+
+    726 :qmk compile -kb keychron/v6_max/ansi_encoder -km default
+    727 :cd ../../qmk_firmware/
+    728 :qmk setup Keychron/qmk_firmware
+    738 :qmk git-submodule
+    742 :qmk --help
+    743 :qmk flash --help
+    744 :qmk flash -n /home/peterm/qmk_firmware/keyboards/keychron/v6_max/firmware/keychron_v6_max_ansi_encoder_via.bin
+    745 :qmk flash /home/peterm/qmk_firmware/keyboards/keychron/v6_max/firmware/keychron_v6_max_ansi_encoder_via.bin
+
+    759 :qmk setup -H ./qmk_firmware Keychron/qmk_firmware
+    760 :qmk setup -H ~/Downloads/qmk_firmware Keychron/qmk_firmware
+
+    763 :python3 -m pip install -r qmk_firmware/requirements.txt
+    764 :qmk compile -ky keychron/v6_max/ansi_encoder -km default
+    765 :qmk compile -ky keyboards/keychron/v6_max/ansi_encoder -km default
+    766 :qmk compile -kb keychron/v6_max/ansi_encoder -km via
+    770 :make clean && qmk -kb keychron/v6_max/ansi_encoder -km default
+    771 :make clean && qmk compile -kb keychron/v6_max/ansi_encoder -km default
+    772 :make clean && qmk compile -kb keychron/v6_max/ansi_encoder -km via
+    774 :qmk flash -n keychron_v6_max_ansi_encoder_via.bin
+    775 :qmk flash keychron_v6_max_ansi_encoder_via.bin
+
+
+* initial setup
+  from ../ (locally, this is Syncbox/files/qmk)
+  #+begin_src bash
+    python3 -m venv .venv-qmk
+    . .venv-qmk/bin/activate
+    python3 -m pip install qmk
+    qmk setup
+  #+end_src
+
+* clone repo (next to .venv-qmk)
+
+  #+begin_src bash
+    git clone https://github.com/Keychron/qmk_firmware.git
+    cd qmk_firmware/
+    qmk list-keyboards | grep v6
+  #+end_src
+
+* compile
+  #+begin_src bash
+    . ../.venv-qmk/bin/activate
+    make clean && qmk compile -kb keychron/v6_max/ansi_encoder -km via
+  #+end_src
+
+* build artifacts in .build/
+  The .build/ directory contains the compiled firmware for keychron_v6_max_ansi_encoder_via:
+  - Built: Sep 15 2025 (Linux, arm-none-eabi-gcc 13.2.1)
+  - Command: =make clean && qmk compile -kb keychron/v6_max/ansi_encoder -km via=
+  - Artifacts:
+    - keychron_v6_max_ansi_encoder_via.bin (flashable binary)
+    - keychron_v6_max_ansi_encoder_via.elf (debug symbols)
+    - keychron_v6_max_ansi_encoder_via.hex (Intel HEX format)
+    - keychron_v6_max_ansi_encoder_via.map (linker map)
+
+** files compiled into this build
+   Total: 535 files (186 .c sources, 314 .h headers, 35 .inc includes)
+
+   By top-level directory:
+   - lib/ (270): ChibiOS RTOS/HAL for STM32F401, lib8tion, printf, fnv
+   - quantum/ (144): QMK core (keymap, RGB matrix, VIA, process_keycode)
+   - keyboards/ (48): v6_max board + keychron/common (wireless, factory test) + via keymap
+   - platforms/ (43): ChibiOS platform glue, wear-leveling
+   - tmk_core/ (25): protocol/USB stack
+   - drivers/ (5): eeprom, SNLED27351 LED driver
+
+   Keyboard-specific files (the ones you'd edit):
+   #+begin_src
+   keyboards/keychron/v6_max/ansi_encoder/ansi_encoder.c
+   keyboards/keychron/v6_max/ansi_encoder/config.h
+   keyboards/keychron/v6_max/ansi_encoder/keymaps/via/keymap.c   ← your keymap
+   keyboards/keychron/v6_max/board.h
+   keyboards/keychron/v6_max/config.h
+   keyboards/keychron/v6_max/halconf.h
+   keyboards/keychron/v6_max/mcuconf.h
+   keyboards/keychron/v6_max/v6_max.c
+   #+end_src
+
+   Plus 40 shared files under keyboards/keychron/common/ for wireless/factory-test.
+
+   Note: This dependency list was extracted from .build/obj_*/*.d files and reflects
+   what the compiler actually read. It does not include build-system files (rules.mk,
+   info.json) that drive the build but aren't compiled.
