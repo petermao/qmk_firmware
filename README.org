@@ -1,4 +1,5 @@
-#+STARTUP: overview hidestars entitiespretty
+#+STARTUP: overview hidestars
+# entitiespretty
 
 * COMMENT .bash_history qmk entries:
 48 matches in 40 lines for "qmk" in buffer: .bash_history
@@ -27,15 +28,18 @@
 
 
 * initial setup
-  from ../ (locally, this is Syncbox/files/qmk)
+  from here
   #+begin_src bash
-    python3 -m venv .venv-qmk
-    . .venv-qmk/bin/activate
-    python3 -m pip install qmk
+    python3 -m venv ../.venv-qmk
+    . ../.venv-qmk/bin/activate
+    pip install --upgrade pip
+    pip install qmk
     qmk setup
   #+end_src
 
-* clone repo (next to .venv-qmk)
+* clone repo (next to .venv-qmk) if necessary
+
+  qmk will do the clone from ~qmk/qmk_firmware~
 
   #+begin_src bash
     git clone https://github.com/Keychron/qmk_firmware.git
@@ -48,6 +52,282 @@
     . ../.venv-qmk/bin/activate
     make clean && qmk compile -kb keychron/v6_max/ansi_encoder -km via
   #+end_src
+
+  #+begin_comment
+QMK Firmware 0.23.1
+Deleting .build/ ... done.
+Ψ Compiling keymap with gmake -r -R -f builddefs/build_keyboard.mk -s KEYBOARD=keychron/v6_max/ansi_encoder KEYMAP=via KEYBOARD_FILESAFE=keychron_v6_max_ansi_encoder TARGET=keychron_v6_max_ansi_encoder_via INTERMEDIATE_OUTPUT=.build/obj_keychron_v6_max_ansi_encoder_via VERBOSE=false COLOR=true SILENT=false QMK_BIN="qmk"
+
+
+Generating: .build/obj_keychron_v6_max_ansi_encoder_via/src/info_deps.d                             [OK]
+arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Generating: .build/obj_keychron_v6_max_ansi_encoder_via/src/info_config.h                           [OK]
+Generating: .build/obj_keychron_v6_max_ansi_encoder_via/src/default_keyboard.c                      [OK]
+Generating: .build/obj_keychron_v6_max_ansi_encoder_via/src/default_keyboard.h                      [OK]
+Compiling: ./keyboards/keychron/common/wireless/wireless.c                                          [OK]
+Compiling: ./keyboards/keychron/common/wireless/report_buffer.c                                     [OK]
+Compiling: ./keyboards/keychron/common/wireless/lkbt51.c                                            [OK]
+Compiling: ./keyboards/keychron/common/wireless/indicator.c                                         [OK]
+Compiling: ./keyboards/keychron/common/wireless/wireless_main.c                                     [OK]
+Compiling: ./keyboards/keychron/common/wireless/transport.c                                         [OK]
+Compiling: ./keyboards/keychron/common/wireless/lpm.c                                               [OK]
+Compiling: ./keyboards/keychron/common/wireless/lpm_stm32f401.c                                     [OK]
+Compiling: ./keyboards/keychron/common/wireless/battery.c                                           [OK]
+Compiling: ./keyboards/keychron/common/wireless/bat_level_animation.c                               [OK]
+Compiling: ./keyboards/keychron/common/wireless/rtc_timer.c                                         [OK]
+Compiling: ./keyboards/keychron/common/wireless/keychron_wireless_common.c                          [OK]
+Compiling: ./keyboards/keychron/common/keychron_task.c                                              [OK]
+Compiling: ./keyboards/keychron/common/keychron_common.c                                            [OK]
+Compiling: ./keyboards/keychron/common/keychron_raw_hid.c                                           [OK]
+Compiling: ./keyboards/keychron/common/factory_test.c                                               [OK]
+Compiling: ./keyboards/keychron/common/eeconfig_kb.c                                                [OK]
+Compiling: ./keyboards/keychron/common/dfu_info.c                                                   [OK]
+Compiling: ./keyboards/keychron/common/language/language.c                                          [OK]
+Compiling: keyboards/keychron/v6_max/v6_max.c                                                       [OK]
+Compiling: keyboards/keychron/v6_max/ansi_encoder/ansi_encoder.c                                    [OK]
+Compiling: .build/obj_keychron_v6_max_ansi_encoder_via/src/default_keyboard.c                       [OK]
+Compiling: quantum/keymap_introspection.c                                                           [OK]
+Compiling: quantum/quantum.c                                                                        [OK]
+Compiling: quantum/bitwise.c                                                                        [OK]
+Compiling: quantum/led.c                                                                            [OK]
+Compiling: quantum/action.c                                                                         [OK]
+Compiling: quantum/action_layer.c                                                                   [OK]
+Compiling: quantum/action_tapping.c                                                                 [OK]
+Compiling: quantum/action_util.c                                                                    [OK]
+Compiling: quantum/eeconfig.c                                                                       [OK]
+Compiling: quantum/keyboard.c                                                                       [OK]
+Compiling: quantum/keymap_common.c                                                                  [OK]
+Compiling: quantum/keycode_config.c                                                                 [OK]
+Compiling: quantum/sync_timer.c                                                                     [OK]
+Compiling: quantum/logging/debug.c                                                                  [OK]
+Compiling: quantum/logging/sendchar.c                                                               [OK]
+Compiling: quantum/logging/print.c                                                                  [OK]
+Compiling: quantum/bootmagic/bootmagic_lite.c                                                       [OK]
+Compiling: quantum/bootmagic/magic.c                                                                [OK]
+Compiling: quantum/matrix_common.c                                                                  [OK]
+Compiling: quantum/matrix.c                                                                         [OK]
+Compiling: quantum/debounce/sym_eager_pk.c                                                          [OK]
+Compiling: quantum/main.c                                                                           [OK]
+Compiling: lib/printf/src/printf/printf.c                                                           [OK]
+Compiling: drivers/eeprom/eeprom_driver.c                                                           [OK]
+Compiling: drivers/eeprom/eeprom_wear_leveling.c                                                    [OK]
+Compiling: quantum/wear_leveling/wear_leveling.c                                                    [OK]
+Compiling: platforms/chibios/drivers/wear_leveling/wear_leveling_efl.c                              [OK]
+Compiling: quantum/color.c                                                                          [OK]
+Compiling: quantum/rgb_matrix/rgb_matrix.c                                                          [OK]
+Compiling: quantum/rgb_matrix/rgb_matrix_drivers.c                                                  [OK]
+Compiling: drivers/led/snled27351-spi.c                                                             [OK]
+Compiling: quantum/process_keycode/process_rgb.c                                                    [OK]
+Compiling: quantum/led_tables.c                                                                     [OK]
+Compiling: lib/fnv/qmk_fnv_type_validation.c                                                        [OK]
+Compiling: lib/fnv/hash_32a.c                                                                       [OK]
+Compiling: lib/fnv/hash_64a.c                                                                       [OK]
+Compiling: lib/lib8tion/lib8tion.c                                                                  [OK]
+Compiling: quantum/encoder.c                                                                        [OK]
+Compiling: quantum/dip_switch.c                                                                     [OK]
+Compiling: quantum/dynamic_keymap.c                                                                 [OK]
+Compiling: quantum/process_keycode/process_grave_esc.c                                              [OK]
+Compiling: quantum/process_keycode/process_magic.c                                                  [OK]
+Compiling: quantum/mousekey.c                                                                       [OK]
+Compiling: quantum/send_string/send_string.c                                                        [OK]
+Compiling: quantum/process_keycode/process_space_cadet.c                                            [OK]
+Compiling: quantum/process_keycode/process_tri_layer.c                                              [OK]
+Compiling: quantum/tri_layer.c                                                                      [OK]
+Compiling: quantum/via.c                                                                            [OK]
+Compiling: tmk_core/protocol/host.c                                                                 [OK]
+Compiling: tmk_core/protocol/report.c                                                               [OK]
+Compiling: tmk_core/protocol/usb_device_state.c                                                     [OK]
+Compiling: tmk_core/protocol/usb_util.c                                                             [OK]
+Compiling: platforms/suspend.c                                                                      [OK]
+Compiling: platforms/synchronization_util.c                                                         [OK]
+Compiling: platforms/timer.c                                                                        [OK]
+Compiling: platforms/chibios/hardware_id.c                                                          [OK]
+Compiling: platforms/chibios/platform.c                                                             [OK]
+Compiling: platforms/chibios/suspend.c                                                              [OK]
+Compiling: platforms/chibios/timer.c                                                                [OK]
+Compiling: platforms/chibios/bootloaders/stm32_dfu.c                                                [OK]
+Compiling: platforms/chibios/drivers/spi_master.c                                                   [OK]
+Archiving: .build/obj_keychron_v6_max_ansi_encoder_via/spi_master.o                                 [OK]
+Assembling: lib/chibios/os/common/startup/ARMCMx/compilers/GCC/crt0_v7m.S                           [OK]
+Assembling: lib/chibios/os/common/startup/ARMCMx/compilers/GCC/vectors.S                            [OK]
+Assembling: lib/chibios/os/common/ports/ARMv7-M/compilers/GCC/chcoreasm.S                           [OK]
+Compiling: tmk_core/protocol/chibios/usb_main.c                                                     [OK]
+Compiling: tmk_core/protocol/chibios/chibios.c                                                      [OK]
+Compiling: tmk_core/protocol/usb_descriptor.c                                                       [OK]
+Compiling: tmk_core/protocol/chibios/usb_driver.c                                                   [OK]
+Compiling: tmk_core/protocol/chibios/usb_endpoints.c                                                [OK]
+Compiling: tmk_core/protocol/chibios/usb_report_handling.c                                          [OK]
+Compiling: tmk_core/protocol/chibios/usb_util.c                                                     [OK]
+Compiling: lib/chibios/os/oslib/src/chmboxes.c                                                      [OK]
+Compiling: lib/chibios/os/oslib/src/chmemcore.c                                                     [OK]
+Compiling: lib/chibios/os/oslib/src/chmemheaps.c                                                    [OK]
+Compiling: lib/chibios/os/oslib/src/chmempools.c                                                    [OK]
+Compiling: lib/chibios/os/oslib/src/chpipes.c                                                       [OK]
+Compiling: lib/chibios/os/oslib/src/chobjcaches.c                                                   [OK]
+Compiling: lib/chibios/os/oslib/src/chdelegates.c                                                   [OK]
+Compiling: lib/chibios/os/oslib/src/chfactory.c                                                     [OK]
+Compiling: lib/chibios/os/common/startup/ARMCMx/compilers/GCC/crt1.c                                [OK]
+Compiling: lib/chibios/os/rt/src/chsys.c                                                            [OK]
+Compiling: lib/chibios/os/rt/src/chrfcu.c                                                           [OK]
+Compiling: lib/chibios/os/rt/src/chdebug.c                                                          [OK]
+Compiling: lib/chibios/os/rt/src/chtrace.c                                                          [OK]
+Compiling: lib/chibios/os/rt/src/chvt.c                                                             [OK]
+Compiling: lib/chibios/os/rt/src/chschd.c                                                           [OK]
+Compiling: lib/chibios/os/rt/src/chinstances.c                                                      [OK]
+Compiling: lib/chibios/os/rt/src/chthreads.c                                                        [OK]
+Compiling: lib/chibios/os/rt/src/chtm.c                                                             [OK]
+Compiling: lib/chibios/os/rt/src/chstats.c                                                          [OK]
+Compiling: lib/chibios/os/rt/src/chregistry.c                                                       [OK]
+Compiling: lib/chibios/os/rt/src/chsem.c                                                            [OK]
+Compiling: lib/chibios/os/rt/src/chmtx.c                                                            [OK]
+Compiling: lib/chibios/os/rt/src/chcond.c                                                           [OK]
+Compiling: lib/chibios/os/rt/src/chevents.c                                                         [OK]
+Compiling: lib/chibios/os/rt/src/chmsg.c                                                            [OK]
+Compiling: lib/chibios/os/rt/src/chdynamic.c                                                        [OK]
+Compiling: lib/chibios/os/common/ports/ARMv7-M/chcore.c                                             [OK]
+Compiling: lib/chibios/os/hal/osal/rt-nil/osal.c                                                    [OK]
+Compiling: lib/chibios/os/hal/src/hal.c                                                             [OK]
+Compiling: lib/chibios/os/hal/src/hal_st.c                                                          [OK]
+Compiling: lib/chibios/os/hal/src/hal_buffers.c                                                     [OK]
+Compiling: lib/chibios/os/hal/src/hal_queues.c                                                      [OK]
+Compiling: lib/chibios/os/hal/src/hal_flash.c                                                       [OK]
+Compiling: lib/chibios/os/hal/src/hal_mmcsd.c                                                       [OK]
+Compiling: lib/chibios/os/hal/src/hal_adc.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_can.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_crypto.c                                                      [OK]
+Compiling: lib/chibios/os/hal/src/hal_dac.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_efl.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_gpt.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_i2c.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_i2s.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_icu.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_mac.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_mmc_spi.c                                                     [OK]
+Compiling: lib/chibios/os/hal/src/hal_pal.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_pwm.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_rtc.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_sdc.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_serial.c                                                      [OK]
+Compiling: lib/chibios/os/hal/src/hal_serial_usb.c                                                  [OK]
+Compiling: lib/chibios/os/hal/src/hal_sio.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_spi.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_trng.c                                                        [OK]
+Compiling: lib/chibios/os/hal/src/hal_uart.c                                                        [OK]
+Compiling: lib/chibios/os/hal/src/hal_usb.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_wdg.c                                                         [OK]
+Compiling: lib/chibios/os/hal/src/hal_wspi.c                                                        [OK]
+Compiling: lib/chibios/os/hal/ports/common/ARMCMx/nvic.c                                            [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/STM32F4xx/stm32_isr.c                                     [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c                                       [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/STM32F4xx/hal_efl_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/ADCv2/hal_adc_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/CANv1/hal_can_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/CRYPv1/hal_crypto_lld.c                               [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/DACv1/hal_dac_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c                                     [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/EXTIv1/stm32_exti.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/GPIOv2/hal_pal_lld.c                                  [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/I2Cv1/hal_i2c_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/MACv1/hal_mac_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/OTGv1/hal_usb_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/QUADSPIv1/hal_wspi_lld.c                              [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/RTCv2/hal_rtc_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/SPIv1/hal_i2s_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/SPIv1/hal_spi_v2_lld.c                                [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/SDIOv1/hal_sdc_lld.c                                  [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/SYSTICKv1/hal_st_lld.c                                [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/TIMv1/hal_gpt_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/TIMv1/hal_icu_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/TIMv1/hal_pwm_lld.c                                   [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/USARTv1/hal_serial_lld.c                              [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/USARTv1/hal_uart_lld.c                                [OK]
+Compiling: lib/chibios/os/hal/ports/STM32/LLD/xWDGv1/hal_wdg_lld.c                                  [OK]
+Compiling: lib/chibios/os/hal/boards/ST_STM32F401C_DISCOVERY/board.c                                [OK]
+Compiling: lib/chibios/os/hal/lib/streams/chprintf.c                                                [OK]
+Compiling: lib/chibios/os/hal/lib/streams/chscanf.c                                                 [OK]
+Compiling: lib/chibios/os/hal/lib/streams/memstreams.c                                              [OK]
+Compiling: lib/chibios/os/hal/lib/streams/nullstreams.c                                             [OK]
+Compiling: lib/chibios/os/hal/lib/streams/bufstreams.c                                              [OK]
+Compiling: lib/chibios/os/various/syscalls.c                                                        [OK]
+Compiling: platforms/chibios/syscall-fallbacks.c                                                    [OK]
+Compiling: platforms/chibios/wait.c                                                                 [OK]
+Compiling: platforms/chibios/synchronization_util.c                                                 [OK]
+Compiling: platforms/chibios/interrupt_handlers.c                                                   [OK]
+Linking: .build/keychron_v6_max_ansi_encoder_via.elf                                                [OK]
+Creating binary load file for flashing: .build/keychron_v6_max_ansi_encoder_via.bin                 [OK]
+Creating load file for flashing: .build/keychron_v6_max_ansi_encoder_via.hex                        [OK]
+
+Size after:
+   text	   data	    bss	    dec	    hex	filename
+      0	  68358	      0	  68358	  10b06	keychron_v6_max_ansi_encoder_via.bin
+
+Copying keychron_v6_max_ansi_encoder_via.bin to qmk_firmware folder                                 [OK]
+  #+end_comment
+
+* flash
+
+  put keyboard in wired mode, plug in usb cable.  check connection with
+  =lsusb | grep Keychron=
+
+  should see "Keychron V6 Max", not just "Keychron Link"
+
+  Before flashing go here: https://launcher.keychron.com/#/keymap
+  Download the current keymap configuration.  After the flash, you will need to
+  reload it.
+
+  you *must* be in this directory, or ~qmk~ will not have the ~flash~ option.
+
+  Be ready to put the keyboard into flash mode (not yet, after the command is issued):
+  1. HOLD ESC, unplug cable
+  2. HOLD ESC, re-plug cable
+  3. RELEASE ESC
+
+  #+begin_src bash
+    qmk flash keychron_v6_max_ansi_encoder_via.bin
+  #+end_src
+
+  Note that running it with -n DID NOT dry run it -- the firmware flashed
+  anyways!  This was a successful flash:
+
+  #+begin_comment
+(.venv-qmk) peterm@chupa:~/src/keychron-all/qmk/qmk_firmware$ qmk flash -n keychron_v6_max_ansi_encoder_via.bin
+Flashing binary firmware...
+Please reset your keyboard into bootloader mode now!
+Press Ctrl-C to exit.
+
+dfu-util 0.11
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2021 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+Opening DFU capable USB device...
+Device ID 0483:df11
+Device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Interface #0 ...
+Determining device status...
+DFU state(10) = dfuERROR, status(10) = Device's firmware is corrupt. It cannot return to run-time (non-DFU) operations
+Clearing status
+Determining device status...
+DFU state(2) = dfuIDLE, status(0) = No error condition is present
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading element to address = 0x08000000, size = 100648
+Erase           [=========================] 100%       100648 bytes
+Erase    done.
+Download	[=========================] 100%       100648 bytes
+Download done.
+File downloaded successfully
+Submitting leave request...
+Transitioning to dfuMANIFEST state
+  #+end_comment
 
 * build artifacts in .build/
   The .build/ directory contains the compiled firmware for keychron_v6_max_ansi_encoder_via:
