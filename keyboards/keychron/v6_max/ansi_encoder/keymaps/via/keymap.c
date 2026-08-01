@@ -65,7 +65,48 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][2] = {
 #endif // ENCODER_MAP_ENABLE
 
 // clang-format on
+
+#define CAPS_DTAP_TERM 300  // ms window for the double-tap that enables Caps Lock
+
+static bool     caps_armed     = false;
+static uint16_t caps_tap_timer = 0;
+
+// Runs on a resolved TAP of the Caps key (mod-tap tap, or plain KC_CAPS).
+static void handle_caps_tap(void) {
+    if (host_keyboard_led_state().caps_lock) {
+        tap_code(KC_CAPS);            // ON  -> single tap disables
+        caps_armed = false;
+    } else if (caps_armed && timer_elapsed(caps_tap_timer) < CAPS_DTAP_TERM) {
+        tap_code(KC_CAPS);            // second tap in window -> enable
+        caps_armed = false;
+    } else {
+        caps_armed     = true;        // first tap -> arm; brush = no-op
+        caps_tap_timer = timer_read();
+    }
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    // Caps key defined in VIA as a mod-tap (Ctrl-on-hold, Caps-on-tap).
+    if (IS_QK_MOD_TAP(keycode) && QK_MOD_TAP_GET_TAP_KEYCODE(keycode) == KC_CAPS) {
+        if (record->tap.count) {              // resolved as TAP
+            if (record->event.pressed) handle_caps_tap();
+            return false;                     // never emit the raw Caps toggle
+        }
+        return true;                          // resolved as HOLD -> Control (unchanged)
+    }
+
+    // Fallback: plain Caps (if the VIA remap is ever cleared).
+    if (keycode == KC_CAPS) {
+        if (record->event.pressed) handle_caps_tap();
+        return false;
+    }
+
+    // Shift disables Caps Lock, but must still work as Shift.
+    if ((keycode == KC_LSFT || keycode == KC_RSFT) && record->event.pressed) {
+        if (host_keyboard_led_state().caps_lock) tap_code(KC_CAPS);
+        return true;
+    }
+
     if (!process_record_keychron_common(keycode, record)) {
         return false;
     }
