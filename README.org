@@ -329,6 +329,73 @@ Submitting leave request...
 Transitioning to dfuMANIFEST state
   #+end_comment
 
+* Understanding the DFU error message on line 99
+
+The message at line 99 looks alarming but is actually *benign*:
+
+#+begin_example
+DFU state(10) = dfuERROR, status(10) = Device's firmware is corrupt. It cannot return to run-time (non-DFU) operations
+#+end_example
+
+** What it means
+
+This is a status report from the STM32's built-in DfuSe bootloader (device ID ~0483:df11~ — ~0483~ is STMicroelectronics, ~df11~ is their DFU bootloader). When ~dfu-util~ first connects, it queries the device's current DFU state/status. The device responds with two DFU-protocol enums:
+
+- *~state(10) = dfuERROR~* — the DFU state machine is in its error state
+- *~status(10) = errFIRMWARE~* — the standard DFU status code whose spec text is "Device's firmware is corrupt. It cannot return to run-time (non-DFU) operations"
+
+** Why it's not a problem
+
+The key is *what happens next* (lines 100-102):
+
+#+begin_example
+Clearing status
+Determining device status...
+DFU state(2) = dfuIDLE, status(0) = No error condition is present
+#+end_example
+
+~dfu-util~ issues a ~DFU_CLRSTATUS~ command, which resets the state machine back to ~dfuIDLE~ / ~errOK~, and the flash proceeds cleanly through erase → download → verify (lines 106-111, "File downloaded successfully").
+
+The ~errFIRMWARE~ / "cannot return to run-time" status is essentially the bootloader's stock way of saying *"there's no valid runnable application for me to jump back to right now."* This is expected and correct because:
+
+1. You manually forced the board into bootloader mode (line 83, "Please reset your keyboard into bootloader mode now!"). In DFU mode the running app is intentionally not active.
+2. On many STM32 DfuSe implementations this leftover error status is a known quirk — the device reports ~dfuERROR~/~errFIRMWARE~ on a fresh connection even when nothing is actually wrong, precisely because it can't "leave DFU and return to run-time" on demand. ~dfu-util~ anticipates this and clears it automatically.
+
+** Bottom line
+
+It is *not* saying your firmware is bad. Your flash was fully successful (the "File downloaded successfully" and "Transitioning to dfuMANIFEST state" at the end confirm the new image was written and the board is restarting into it). The scary wording is generic DFU-spec boilerplate for a transient state that ~dfu-util~ immediately cleared — no action needed, and nothing to worry about for future flashes.
+
+* Flash process and the .build/ directory
+
+When flashing with ~qmk flash keychron_v6_max_ansi_encoder_via.bin~, *only the .bin file on the command line is involved*. The ~.build/~ directory plays no role in the flash.
+
+** The .bin argument short-circuits everything
+
+In ~lib/python/qmk/cli/flash.py:84-85~, the very first thing ~qmk flash~ does is check the filename's extension:
+
+#+begin_src python
+if cli.args.filename and isinstance(cli.args.filename, Path) and cli.args.filename.suffix in ['.bin', '.hex', '.uf2']:
+    return _flash_binary(cli.args.filename, cli.args.mcu)
+#+end_src
+
+Because you passed a ~.bin~ file, this branch returns immediately. All the compile/build-target machinery below it (~build_environment~, ~KeyboardKeymapBuildTarget~, ~target.compile(...)~) is *never reached*. So there's no build step, and nothing reads or writes ~.build/~.
+
+** ~_flash_binary~ hands the file directly to ~dfu-util~
+
+~_flash_binary~ calls ~flasher(mcu, filename)~, which for your STM32 DFU board (~0483:df11~) dispatches to ~_flash_dfu_util~ (flashers.py:172-181). That runs literally:
+
+#+begin_src python
+cli.run(['dfu-util', '-a', '0', '-d', f'{details[0]}:{details[1]}', '-s', '0x08000000:leave', '-D', file], ...)
+#+end_src
+
+The only file reference is ~-D <file>~ — the one ~.bin~ you named. ~dfu-util~ reads that single binary and writes it straight to flash address ~0x08000000~ on the device (which matches "Downloading element to address = 0x08000000" on line 106).
+
+** Practical implications
+
+- *~.build/~ being cleaned out is irrelevant to flashing* — as long as the ~.bin~ exists in your current directory (which is why line 66 stresses you must be in the right directory: it's resolving ~keychron_v6_max_ansi_encoder_via.bin~ as a relative path)
+- The ~.bin~ is fully self-contained — a complete firmware image. It carries everything needed; there are no side files, symbol tables, or ~.build/~ artifacts consulted at flash time
+- This is also *why* the ~-n~ "dry run" flag didn't work (note on line 77): ~-n~/~--dry-run~ is only honored on the *compile* path (~target.compile(..., dry_run=...)~). The binary-flash short-circuit ignores it entirely, so it flashed anyway
+
 * build artifacts in .build/
   The .build/ directory contains the compiled firmware for keychron_v6_max_ansi_encoder_via:
   - Built: Sep 15 2025 (Linux, arm-none-eabi-gcc 13.2.1)
