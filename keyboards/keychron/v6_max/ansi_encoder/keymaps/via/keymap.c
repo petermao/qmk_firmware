@@ -101,8 +101,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         return false;
     }
 
-    // Shift disables Caps Lock, but must still work as Shift.
-    if ((keycode == KC_LSFT || keycode == KC_RSFT) && record->event.pressed) {
+    // Right Shift disables Caps Lock, but must still work as Shift.
+    // Left Shift keeps Caps Lock, mainly for _
+    if (keycode == KC_RSFT && record->event.pressed) {
         if (host_keyboard_led_state().caps_lock) tap_code(KC_CAPS);
         return true;
     }
